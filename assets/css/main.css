@@ -641,7 +641,7 @@ h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 
 /* Print and PDF. The PDFs are rendered from this stylesheet in light mode. */
 
-@page { margin: 13mm 12mm 14mm; }
+@page { margin: 10mm 12mm 11mm; }
 
 @media print {
   :root,
@@ -676,6 +676,7 @@ h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
   .ts-grid { gap: 6pt; }
   .ts { flex-basis: 30%; padding: 9pt 6pt 7pt; gap: 2pt; break-inside: avoid; }
   .ts-exit { flex-basis: 30%; padding: 12pt 8pt 8pt; }
+  .ts-grid-ventures .ts { flex-basis: 22%; }
   .ts-company { font-size: 10.5pt; }
   .ts-exit .ts-company { font-size: 13pt; }
   .ts-exit .ts-party { font-size: 15pt; }

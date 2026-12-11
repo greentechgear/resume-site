@@ -1,5 +1,5 @@
 {{- /* A full experience or course entry. */ -}}
-<article class="entry{{ with .outcome }} entry-exit{{ end }}" id="{{ .company | anchorize }}">
+<article class="entry{{ with .outcome }} entry-exit{{ end }}" id="{{ .anchor | default (.company | anchorize) }}">
   <header class="entry-meta">
     <h3 class="entry-company">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ partial "breakable.html" .company }}{{ with .url }}</a>{{ end }}</h3>
     <p class="entry-role">{{ .title }}</p>

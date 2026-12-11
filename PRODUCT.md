@@ -20,7 +20,7 @@ A single-page professional record for Brian Chappell, full stack marketer and pr
 
 ## Positioning
 
-Twenty years of building and selling marketing-led businesses in healthcare, medical equipment, industrial, ecommerce, and SaaS, now running several current ventures (Consultdex, Calenlist, Medvertise, Rival Track, Promote Device, PromoteMed). Operator who both markets and builds the product.
+Twenty years of building and selling marketing-led businesses in healthcare, medical equipment, industrial, ecommerce, and SaaS, now running several current ventures (PrizMED Imaging as CMO, AdaptMarketing, Consultdex, Calenlist, Medvertise, Promote Device, PromoteMed). Operator who both markets and builds the product.
 
 ## Operating Context
 

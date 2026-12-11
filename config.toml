@@ -44,16 +44,36 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap"]
 
     # Experience. Entries with an `outcome` are completed transactions and are
     # set as the large tombstones at the top of the page. `url` links the
-    # company name.
+    # company name. `anchor` overrides the in-page link id when a company
+    # appears twice.
     [params.experience]
         enable = true
 
         [[params.experience.list]]
+        title = "Chief Marketing Officer"
+        dates = "2012 - Present"
+        company = "PrizMED Imaging"
+        url = "https://prizmedimaging.com/"
+        details = "Run performance marketing across every channel, reporting to the CEO. Now overhauling internal processes with AI."
+        [[params.experience.list.items]]
+        details = "Grew revenue from $500K to $7M a year on marketing spend under 3% of revenue; 1,000+ high-intent, commercially viable leads"
+        [[params.experience.list.items]]
+        details = "Moved sites, apps, and CRM from hand-built WordPress to Django; built automations that opened new revenue streams"
+
+        [[params.experience.list]]
+        title = "Founder & Lead Technical Marketing Architect"
+        dates = "2024 - Present"
+        company = "AdaptMarketing.com"
+        anchor = "adaptmarketing-current"
+        url = "https://adaptmarketing.com/"
+        details = "Relaunched in 2024 as an agentic marketing firm, building and deploying agentic workflows for businesses on our own proprietary software."
+
+        [[params.experience.list]]
         title = "Community Founder"
         dates = "2025 - Present"
-        company = "Consultdex.com"
+        company = "ConsultDex.com"
         url = "https://consultdex.com/"
-        details = "Founded and building an intimate consultant community platform featuring specialized categories for critiques, business ideas, software guides, and professional development. Created a space for consultants to share knowledge, analyze campaigns, and collaborate on innovative projects."
+        details = "Founded and building ConsultDex, an AI upskilling community for consultants, featuring specialized categories for critiques, business ideas, software guides, and professional development. Created a space for consultants to share knowledge, analyze campaigns, and collaborate on innovative projects."
         [[params.experience.list.items]]
         details = "Built comprehensive community platform with categories: Consult & Critique, Steal This Idea, Software Guides, Mind & Business, and AMA sessions"
         [[params.experience.list.items]]
@@ -78,26 +98,13 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap"]
         title = "Founder"
         dates = "2024 - Present"
         company = "Medvertise"
-        details = "Transform Medical Equipment Sales with the Medvertise Network. Medvertise simplifies the way you find, price, and sell equipment, saving you time and increasing your margins. Built by experts in the medical equipment industry from the team that created the world's largest medical imaging aftermarket company, Probo Medical."
+        details = "Medvertise simplifies the way you find, price, and sell medical equipment, built by the team behind Probo Medical."
         [[params.experience.list.items]]
-        details = "AI-powered platform for medical equipment sales with real-time market insights and pricing data"
+        details = "AI-powered platform with real-time market insights and pricing data"
         [[params.experience.list.items]]
         details = "Average time saved: 8+ hours/week, Margin increase: +23% on average"
         [[params.experience.list.items]]
-        details = "Exclusive access to both aftermarket pricing and new OEM products"
-        [[params.experience.list.items]]
         details = "Auto-updated listings synchronized across all major platforms (Google, Bing, etc.)"
-        [[params.experience.list.items]]
-        details = "AI Chatbot assistance and integrated platform listings for 5x faster management"
-
-        [[params.experience.list]]
-        title = "Founder"
-        dates = "2023 - Present"
-        company = "Rival Track Inc."
-        url = "https://rivaltrack.com/"
-        details = "Rival Track is run day to day by Brian Chappell and serves as his mode for competitive insights and informative takes on web competition and other marketing and communication tactics your competitors might be engaging in."
-        [[params.experience.list.items]]
-        details = "Competitive Monitoring as a service"
 
         [[params.experience.list]]
         title = "Founder"

@@ -1,6 +1,6 @@
 {{- /* One boxed notice. Context: an experience entry. */ -}}
 {{- $exit := isset . "outcome" -}}
-<a class="ts{{ if $exit }} ts-exit{{ end }}" href="#{{ .company | anchorize }}">
+<a class="ts{{ if $exit }} ts-exit{{ end }}" href="#{{ .anchor | default (.company | anchorize) }}">
   <span class="ts-company">{{ partial "breakable.html" .company }}</span>
   {{- with .outcome }}
   <span class="ts-verb">{{ .verb }}</span>
