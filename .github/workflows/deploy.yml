@@ -1,16 +1,18 @@
-name: Deploy
+name: Package resume
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +38,17 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
 
-      - name: Deploy to Netlify
-        run: npx --yes netlify-cli deploy --dir=public --prod --message "${{ github.sha }}"
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      - name: Check the static site
+        run: |
+          for file in index.html 404.html resume.letter.pdf resume.a4.pdf; do
+            test -s "public/$file"
+          done
+          printf 'ErrorDocument 404 /404.html\n' > public/.htaccess
+
+      - name: Package the cPanel document root
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-brianchappell
+          path: public/
+          include-hidden-files: true
+          if-no-files-found: error

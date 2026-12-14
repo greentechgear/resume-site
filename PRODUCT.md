@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Hugo static site. All resume content lives in one file (`config.toml`). Deployed to Netlify at resume.brianchappell.com via GitHub Actions. Letter and A4 PDFs are rendered in CI with headless Chrome from the site's own print stylesheet (replaces the pdf.co API the earlier fork used). Standalone repository, not a fork of any template.
+Hugo static site. All resume content lives in one file (`config.toml`). GitHub Actions packages the document root for resume.brianchappell.com. Letter and A4 PDFs are rendered in CI with headless Chrome from the site's own print stylesheet (replaces the pdf.co API the earlier fork used). Standalone repository, not a fork of any template.
 
 ## Users
 

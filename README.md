@@ -7,7 +7,7 @@ tombstones. Built with Hugo. Every word comes from `config.toml`.
 
 Change `config.toml` and push to `main`. GitHub Actions builds the site,
 renders US Letter and A4 PDFs from the page's print stylesheet with headless
-Chrome, and deploys everything to Netlify.
+Chrome, and packages the static site as a downloadable ZIP.
 
 - Any section can be hidden with `enable = false`.
 - An experience entry with an `outcome` is a completed transaction and is set
@@ -27,9 +27,14 @@ hugo --minify && npm run pdf   # writes public/resume.letter.pdf and resume.a4.p
 
 ## Deploy setup
 
-The workflow needs a `NETLIFY_TOKEN` repository secret and a `NETLIFY_SITE_ID`
-repository variable. Netlify's own git builds should be off; Actions does the
-build so the PDFs are always included.
+Download the `resume-brianchappell` artifact from the successful main-branch
+run. In cPanel File Manager, upload the ZIP to the separate document root for
+`resume.brianchappell.com` and extract it there. Check that `index.html` and
+both PDFs are directly in that directory. Remove the uploaded ZIP after
+extraction. Keep the main WordPress document root separate.
+
+Publishing currently requires that upload. The server only serves static
+files and needs no Hugo, Node, or database.
 
 ## Layout
 
