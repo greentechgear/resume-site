@@ -7,7 +7,7 @@ tombstones. Built with Hugo. Every word comes from `config.toml`.
 
 Change `config.toml` and push to `main`. GitHub Actions builds the site,
 renders US Letter and A4 PDFs from the page's print stylesheet with headless
-Chrome, and packages the static site as a downloadable ZIP.
+Chrome, archives the site as a downloadable ZIP, and publishes it to Robotpricer.
 
 - Any section can be hidden with `enable = false`.
 - An experience entry with an `outcome` is a completed transaction and is set
@@ -27,14 +27,19 @@ hugo --minify && npm run pdf   # writes public/resume.letter.pdf and resume.a4.p
 
 ## Deploy setup
 
-Download the `resume-brianchappell` artifact from the successful main-branch
-run. In cPanel File Manager, upload the ZIP to the separate document root for
-`resume.brianchappell.com` and extract it there. Check that `index.html` and
-both PDFs are directly in that directory. Remove the uploaded ZIP after
-extraction. Keep the main WordPress document root separate.
+GitHub Actions connects with the repository secret `RESUME_DEPLOY_KEY` and
+checks the server against `deploy/known_hosts`. The matching public key in
+`/var/lib/resumedeploy/.ssh/authorized_keys` must have the prefix
+`restrict,command="/usr/local/bin/resume-publish"`. Keep the account home,
+SSH configuration and installed receiver root-owned.
 
-Publishing currently requires that upload. The server only serves static
-files and needs no Hugo, Node, or database.
+Install `deploy/receive.py` as `/usr/local/bin/resume-publish` (0755) and
+`deploy/resume.conf` under `/etc/nginx/conf.d/` after provisioning TLS.
+These server files are managed separately from the static content.
+The resumedeploy user owns `/srv/resume` and its releases directory.
+The receiver validates each release before switching the current symlink.
+It retains five releases. For a content rollback, revert the change on main
+and let Actions publish again.
 
 ## Layout
 

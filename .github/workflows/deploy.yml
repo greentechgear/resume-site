@@ -1,4 +1,4 @@
-name: Package resume
+name: Deploy resume
 
 on:
   push:
@@ -43,12 +43,24 @@ jobs:
           for file in index.html 404.html resume.letter.pdf resume.a4.pdf; do
             test -s "public/$file"
           done
-          printf 'ErrorDocument 404 /404.html\n' > public/.htaccess
 
-      - name: Package the cPanel document root
+      - name: Archive the static site
         uses: actions/upload-artifact@v4
         with:
           name: resume-brianchappell
           path: public/
-          include-hidden-files: true
           if-no-files-found: error
+
+      - name: Publish to Robotpricer
+        shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.RESUME_DEPLOY_KEY }}
+        run: |
+          key=$(mktemp)
+          trap 'unlink "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          (cd public && zip -qrD - .) | ssh -T -i "$key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$GITHUB_WORKSPACE/deploy/known_hosts" \
+            resumedeploy@2.25.192.176 "publish $GITHUB_SHA"
