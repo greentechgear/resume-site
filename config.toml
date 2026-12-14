@@ -9,7 +9,7 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap"]
 [params]
     author = "Brian Chappell"
     description = "Founder, full stack marketer and product developer in Raleigh, NC. Ventures, exits, and experience."
-    og_image = "images/brian-chappell.jpg"
+    og_image = "images/brian-chappell.png"
     twitterName = "@brianchappell"
 
     # Shown as the PDF download links. The files are generated on deploy.
@@ -20,7 +20,7 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap"]
         enable = true
         name = "Brian Chappell"
         tagline = "Professional Experience"
-        avatar = "images/brian-chappell.jpg"
+        avatar = "images/brian-chappell.png"
 
     [params.contact]
         enable = true
