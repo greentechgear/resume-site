@@ -36,8 +36,8 @@
       {{- end }}
       <div class="pdf" role="group" aria-label="{{ i18n "download" }}">
         <span class="pdf-label">{{ i18n "download" }}</span>
-        <a href="{{ $p.pdfLetter | relURL }}" download>{{ i18n "letter" }}</a>
-        <a href="{{ $p.pdfA4 | relURL }}" download>{{ i18n "a4" }}</a>
+        <a href="{{ $p.pdfLetter | relURL }}?v={{ now.Unix }}" download>{{ i18n "letter" }}</a>
+        <a href="{{ $p.pdfA4 | relURL }}?v={{ now.Unix }}" download>{{ i18n "a4" }}</a>
       </div>
     </div>
   </div>
